@@ -17,4 +17,8 @@
     <PackageReference Include="System.Numerics.Tensors" Version="10.0.14" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\DocAssist.Ingestion\DocAssist.Ingestion.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,6 +1,7 @@
 ﻿using Azure.AI.OpenAI;
 using Azure.Identity;
 using CommunityToolkit.VectorData.InMemory;
+using DocAssist.Ingestion;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.VectorData;
@@ -35,6 +36,23 @@ if (!Directory.Exists(dossierCorpus))
 {
     Console.Error.WriteLine($"Corpus introuvable : {dossierCorpus}. Lance la console depuis la racine du dépôt.");
     Environment.ExitCode = 1;
+    return;
+}
+
+if (args is ["stats"])
+{
+    List<PageDoc> docs = Directory
+        .EnumerateFiles(dossierCorpus, "*.md", SearchOption.AllDirectories)
+        .Select(f => LecteurPage.Lire(
+            Path.GetRelativePath(dossierCorpus, f).Replace('\\', '/'), File.ReadAllText(f)))
+        .ToList();
+
+    Console.WriteLine($"Pages             : {docs.Count}");
+    foreach (var groupe in docs.GroupBy(d => d.TypeContenu ?? "(aucun)"))
+        Console.WriteLine($"  {groupe.Key,-10}      : {groupe.Count()}");
+    Console.WriteLine($"Sans description  : {docs.Count(d => d.Description is null)}");
+    Console.WriteLine($"Balises restantes : {docs.Count(d => d.Texte.Contains("{{<") || d.Texte.Contains("{{%"))}");
+    Console.WriteLine($"Caractères        : {docs.Sum(d => (long)d.Texte.Length):N0}");
     return;
 }
 
