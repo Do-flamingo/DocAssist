@@ -14,6 +14,7 @@ J'ai créé ce projet pour ma formation personnel sur le developpement .NET IA
 - `DocAssist.slnx` : solution, à la racine
 - `src/DocAssist.Cli/` : console de questions (appel au modèle, réponse JSON typée)
 - `src/DocAssist.Recherche/` : recherche sémantique en mémoire sur la doc Kubernetes (Passage, Decoupage)
+- `DocAssist.Ingestion` : Decoupe et nettoyage des documents de la documentation kubernetes.
 - `tests/DocAssist.Cli.Tests/` : tests xUnit de la console
 - `docs/us/` : user stories (`_modele.md` = modèle vide) ; `docs/grille-revue.md` : grille de revue
 - `journal.md`, `plus-tard.md` : suivi personnel de l'auteur
@@ -27,6 +28,7 @@ J'ai créé ce projet pour ma formation personnel sur le developpement .NET IA
   `AZURE_OPENAI_GPT_NAME` (Cli) ou `AZURE_OPENAI_EMBEDDING_NAME` (Recherche).
 - Si un secret manque : s'arrêter et le signaler, ne jamais l'écrire dans un fichier.
 - la console Recherche se lance depuis la racine et lit le corpus dans data/website/
+- `stats` permet de na pas lancer la recherche avec l'agent
 
 ## Tests
 - Projet : `tests/DocAssist.Cli.Tests` (xUnit).

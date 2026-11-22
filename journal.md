@@ -1,5 +1,36 @@
 # Journal DocAssist
 
+## S4 · Séance 1 — ven. 20 → dim. 22 nov. 2026
+**Fait**
+- Bibliothèque `src/DocAssist.Ingestion` + `tests/DocAssist.Ingestion.Tests` (14 tests)
+- `PageDoc` (chemin, titre, description, type, URL, texte)
+- `NettoyageHugo` (regex) : infobulles → leur mot, autres balises et commentaires retirés,
+  lignes vides réduites
+- `LecteurPage` : front matter lu avec YamlDotNet, URL publique, texte nettoyé
+- Commande `stats` dans DocAssist.Recherche (sans appel à Azure)
+- Version sans regex écrite et comparée : même résultat sur les 187 pages
+**Chiffres**
+- stats : … pages, … concept, … sans type, … sans description, … balises restantes
+**Appris**
+- RAG = chercher, enrichir le prompt, générer ; avant : l'ingestion (lire, nettoyer, découper,
+  vectoriser, stocker)
+- Nettoyer ≠ supprimer : une balise peut contenir un mot de la phrase
+- Regex : `.*` glouton / `.*?` paresseux ; `( … )` capture, `$1` recopie, `m => …` transforme ;
+  `(?= … )` regarde devant ; Multiline (^ $ par ligne) ≠ Singleline (. accepte \n) ;
+  `@"…"` avec `""` pour un guillemet ; [GeneratedRegex] vérifie le motif à la compilation
+- Un nom d'attribut se cherche précédé d'un espace (`\stext=`), sinon il est trouvé dans `context=`
+- Le vrai corpus révèle des cas que les tests n'avaient pas prévus → chaque cas devient un test
+- Un test contient la vraie donnée (`\n`), jamais sa description ; une classe de tests est `public`
+**Bloqué / résolu**
+- Tests 3, 6, 7 écrits avec la description au lieu de la donnée → corrigés
+- Attribut après un saut de ligne (pod-security-admission.md) → géré, test ajouté
+**À finir**
+- AGENTS.md : DocAssist.Ingestion, ses tests, la commande `stats`
+**Questions de contrôle** (de tête)
+1. Les 3 étapes du RAG, et ce que fait l'ingestion avant : …
+2. Pourquoi remplacer glossary_tooltip par son texte : …
+3. À quoi serviront le titre et l'URL : …
+
 ## S3 · Séance 4 — dim. 15 nov. 2026
 **Fait**
 - Corpus : clone partiel de kubernetes/website dans `data/website/` (dossier concepts, ignoré par Git)
