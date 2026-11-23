@@ -56,6 +56,26 @@ if (args is ["stats"])
     return;
 }
 
+if (args is ["decoupage", var t, var c])
+{
+    int taille = int.Parse(t), chevauchement = int.Parse(c);
+    List<Morceau> morceaux = Directory
+        .EnumerateFiles(dossierCorpus, "*.md", SearchOption.AllDirectories)
+        .Select(f => LecteurPage.Lire(Path.GetRelativePath(dossierCorpus, f).Replace('\\', '/'), File.ReadAllText(f)))
+        .SelectMany(p => DecoupageTaille.Decouper(p, taille, chevauchement))
+        .ToList();
+
+    long caracteres = morceaux.Sum(m => (long)m.Texte.Length);
+    Console.WriteLine($"Morceaux          : {morceaux.Count}");
+    Console.WriteLine($"Taille moyenne    : {caracteres / morceaux.Count}");
+    Console.WriteLine($"Taille maximale   : {morceaux.Max(m => m.Texte.Length)}");
+    Console.WriteLine($"Tokens estimés    : {caracteres / 4:N0}");
+
+    Morceau exemple = morceaux.First(m => m.Source == "workloads/pods/_index.md" && m.Index == 1);
+    Console.WriteLine($"\nDébut du morceau 1 de la page Pods :\n{exemple.Texte[..300]}");
+    return;
+}
+
 var config = new ConfigurationBuilder().AddUserSecrets<Program>().Build();
 string endpoint = config["AZURE_OPENAI_ENDPOINT"]
     ?? throw new InvalidOperationException("Secret AZURE_OPENAI_ENDPOINT manquant");
