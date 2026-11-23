@@ -1,5 +1,37 @@
 # Journal DocAssist
 
+## S4 · Séance 2 — lun. 23 nov. 2026
+**Fait**
+- `Morceau` (source, titre, URL, index, texte) et `DecoupageTaille.Decouper` (fenêtre glissante)
+- 9 tests : texte court, vide, fenêtre glissante, mots entiers, taille max (propriété),
+  métadonnées et index, paramètres invalides ([Theory])
+- Tests rouges commités à part, puis l'implémentation
+- Commande `decoupage <taille> <chevauchement>` dans DocAssist.Recherche (sans Azure)
+**Mesures** (corpus commit …)
+| Réglage | Morceaux | Taille max | Tokens estimés |
+| 2000 / 0 | … | … | … |
+| 2000 / 500 | … | … | … |
+| 1000 / 250 | … | … | … |
+- Début du morceau 1 de la page Pods : …
+**Appris**
+- Découper : limite du modèle (8 191 tokens), vecteur précis, contexte suffisant
+- Départ recommandé : 512 tokens (≈ 2 000 caractères), chevauchement 25 % ; à mesurer
+- Le chevauchement évite de couper une idée en deux, coûte ≈ +30 % de tokens
+- Ne jamais couper un mot ; la boucle doit toujours avancer (au moins début + 1)
+- Taille fixe = ignore la structure : un morceau peut perdre son titre
+- Tests : fonction d'aide, Assert.Equal sur la liste entière, Assert.All (propriété),
+  vérifier qu'il y a quelque chose à vérifier (Count > 1)
+**Bloqué / résolu**
+- …
+**À finir**
+- Commit de tests rouges : y inclure le record et le stub, pour qu'il compile seul
+**Questions de contrôle** (de tête)
+1. Pourquoi découper les pages : …
+2. Rôle et coût du chevauchement : …
+3. Principal défaut de la taille fixe : …
+**Prochaine séance**
+- S4 · Séance 3 : découpage par titres Markdown, comparé à la taille fixe
+
 ## S4 · Séance 1 — ven. 20 → dim. 22 nov. 2026
 **Fait**
 - Bibliothèque `src/DocAssist.Ingestion` + `tests/DocAssist.Ingestion.Tests` (14 tests)
