@@ -21,6 +21,7 @@ J'ai créé ce projet pour ma formation personnel sur le developpement .NET IA
 - Cible, à ne PAS créer sans demande : `src/Api`, `src/Ingestion.Worker`, `deploy/helm`, `docs/adr`
 - `eval/` : scripts Python (évaluation en phase 3) ; environnement virtuel `eval/.venv` (non commité)
 - data/website/ : corpus Kubernetes cloné, ignoré par Git, ne jamais le commiter
+- `tests/DocAssist.Ingestion.Tests/` : tests du projet Ingestion
 
 ## Commandes
 - Vérification obligatoire avant de dire " terminé " : `dotnet build` puis `dotnet test`, depuis la racine 
@@ -28,7 +29,7 @@ J'ai créé ce projet pour ma formation personnel sur le developpement .NET IA
   `AZURE_OPENAI_GPT_NAME` (Cli) ou `AZURE_OPENAI_EMBEDDING_NAME` (Recherche).
 - Si un secret manque : s'arrêter et le signaler, ne jamais l'écrire dans un fichier.
 - la console Recherche se lance depuis la racine et lit le corpus dans data/website/
-- `stats` permet de na pas lancer la recherche avec l'agent
+- `stats` et `decoupage <taille> <chevauchement>` n'appellent pas Azure : l'agent peut les lancer.
 
 ## Tests
 - Projet : `tests/DocAssist.Cli.Tests` (xUnit).
