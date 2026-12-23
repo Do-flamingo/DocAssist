@@ -1,5 +1,35 @@
 # Journal DocAssist
 
+## S4 · Séance 3 — mer. 23 déc. 2026
+**Fait**
+- Refactoring : `DecoupageTaille.DecouperTexte` (texte → chaînes), 9 tests restés verts sans modification
+- `DecoupageTitres.Decouper` : coupe aux ## et ###, ignore # / #### et les blocs de code,
+  titre « Page › Section », texte préfixé par le titre, sections longues redécoupées
+- 7 tests, commités rouges avec le stub et le refactoring, puis verts
+- Commande `titres <taille> <chevauchement>` (sans Azure)
+**Mesures** (corpus commit …)
+| Taille fixe 2000/500 | … morceaux | moy … | max … | ≈ … tokens |
+| Par titres 2000/500 | 2 328 morceaux | moy 1 056 | max 2 147 | ≈ 615 000 tokens | 60 < 150 car. |
+- Morceau 1 de Pods : commence par « Pods › What is a Pod? »
+**Conclusion**
+- Je garde … pour la séance 4, parce que …
+**Appris**
+- Couper aux titres suit le sens de la doc ; la taille fixe reste le filet pour les sections longues
+- Le morceau porte son titre : meilleur vecteur, citation précise plus tard
+- Un ## dans un bloc de code n'est pas un titre
+- Refactoring = structure modifiée, comportement identique : les tests existants le prouvent
+- Titre ≠ Texte : vérifier quel champ un test compare ; une donnée de test ne doit pas
+  ressembler au résultat attendu
+**À faire plus tard**
+- Nettoyer les liens Markdown : garder le texte, retirer l'URL (+ test)
+- Sections minuscules (60) : les fusionner avec la suivante ?
+**Questions de contrôle** (de tête)
+1. Pourquoi couper aux titres, et pourquoi garder la taille fixe : …
+2. Pourquoi ajouter le titre au début du texte : …
+3. Pourquoi un ## dans un bloc de code ne coupe pas : …
+**Prochaine séance**
+- S4 · Séance 4 : embeddings des morceaux et stockage en JSON
+
 ## S4 · Séance 2 — lun. 23 nov. 2026
 **Fait**
 - `Morceau` (source, titre, URL, index, texte) et `DecoupageTaille.Decouper` (fenêtre glissante)
