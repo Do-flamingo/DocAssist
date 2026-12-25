@@ -109,27 +109,51 @@ IEmbeddingGenerator<string, Embedding<float>> generateur =
         .AsIEmbeddingGenerator();
 
 // 1. Découper les pages en passages
-List<Passage> passages = [];
-foreach (string page in pages)
-    passages.AddRange(Decoupage.EnPassages(page, File.ReadAllText(Path.Combine(dossierCorpus, page))));
-for (int i = 0; i < passages.Count; i++)
-    passages[i].Cle = i;
+// 2. Calculer les embeddings par lots et les ranger dans le magasin de vecteurs
+const string cheminIndex = "data/index/concepts.json";
 
-//2.Calculer les embeddings par lots et les ranger dans le magasin de vecteurs
+if (args is ["indexer", ..])
+{
+    List<Morceau> morceaux = Directory
+        .EnumerateFiles(dossierCorpus, "*.md", SearchOption.AllDirectories)
+        .Select(f => LecteurPage.Lire(Path.GetRelativePath(dossierCorpus, f).Replace('\\', '/'), File.ReadAllText(f)))
+        .SelectMany(p => DecoupageTitres.Decouper(p))
+        .ToList();
+    if (args is [_, var limite])
+        morceaux = morceaux.Take(int.Parse(limite)).ToList();
+
+    var (vectorises, total) = await Vectoriseur.VectoriserAsync(morceaux, generateur);
+    await StockageJson.EcrireAsync(cheminIndex, new IndexLocal(deployment, vectorises));
+    Console.WriteLine($"{vectorises.Count} morceaux, {total:N0} tokens, "
+        + $"{new FileInfo(cheminIndex).Length / 1_000_000} Mo");
+    return;
+}
+
+if (!File.Exists(cheminIndex))
+{
+    Console.Error.WriteLine("Index introuvable : lance d'abord la commande « indexer ».");
+    Environment.ExitCode = 1;
+    return;
+}
+
+IndexLocal index = await StockageJson.LireAsync(cheminIndex);
+if (index.Modele != deployment)
+    throw new InvalidOperationException($"Index créé avec {index.Modele}, pas avec {deployment} : réindexe.");
+
+Console.WriteLine($"Index : {index.Morceaux.Count} morceaux, modèle {index.Modele}");
+
 var magasin = new InMemoryVectorStore();
 VectorStoreCollection<int, Passage> collection = magasin.GetCollection<int, Passage>("passages");
 await collection.EnsureCollectionExistsAsync();
-
-long tokens = 0;
-foreach (Passage[] lot in passages.Chunk(50))
+await collection.UpsertAsync(index.Morceaux.Select((m, i) => new Passage
 {
-    var vecteurs = await generateur.GenerateAsync(lot.Select(p => p.Texte));
-    for (int i = 0; i < lot.Length; i++)
-        lot[i].Vecteur = vecteurs[i].Vector;
-    await collection.UpsertAsync(lot);
-    tokens += vecteurs.Usage?.InputTokenCount ?? 0;
-}
-Console.WriteLine($"{passages.Count} passages indexés, {tokens} tokens");
+    Cle = i,
+    Source = m.Morceau.Source,
+    Titre = m.Morceau.Titre,
+    Url = m.Morceau.Url,
+    Texte = m.Morceau.Texte,
+    Vecteur = m.Vecteur
+}));
 
 // 3. Chercher les 3 passages les plus proches de chaque question
 while (true)

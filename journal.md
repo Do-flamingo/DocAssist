@@ -1,5 +1,38 @@
 # Journal DocAssist
 
+## S4 · Séance 4 — ven. 25 déc. 2026
+**Fait**
+- `Vectoriseur` : embeddings par lots de 100, avec total des tokens
+- `StockageJson` : écrit et relit l'index (modèle + morceaux + vecteurs)
+- 4 tests avec un faux générateur, sans Azure, commités rouges avec les stubs
+- Commande `indexer [limite]` ; la recherche lit data/index/concepts.json
+- YamlDotNet 18.1.0 → 18.1.2 (faille NU1903)
+**Mesures**
+- Index complet : … morceaux, … tokens, … Mo
+| Question | 1er résultat | Score |
+| pods c'est quoi (index partiel) | Controllers › Design | 0,230 |
+| pods c'est quoi (index complet) | Pods › Resource sharing | 0,580 |
+| c'est quoi un pods | Pods › Introduction | 0,628 |
+| le couscous c'est quoi | Configuration › Sidecar container helper | 0,187 |
+**Bloqué / résolu**
+- Résultats hors sujet : l'index ne contenait qu'une partie du corpus.
+  Cause : … → réindexation complète
+**Appris**
+- Indexer une fois, chercher autant qu'on veut
+- Même modèle pour les morceaux et la question
+- La recherche ne trouve que ce qui est dans l'index, et renvoie toujours quelque chose
+- La formulation de la question change le classement
+- Un record compare ses tableaux par référence
+**À faire plus tard**
+- Nettoyer les liens Markdown et les CRLF, puis réindexer
+- Sections minuscules : une phrase seule peut arriver en tête
+**Questions de contrôle** (de tête)
+1. Pourquoi séparer l'indexation de la recherche : …
+2. Pourquoi enregistrer le nom du modèle : …
+3. Pourquoi un faux générateur, et que prouve-t-il : …
+**Prochaine séance**
+- S5 · Séance 1 : Elasticsearch
+
 ## S4 · Séance 3 — mer. 23 déc. 2026
 **Fait**
 - Refactoring : `DecoupageTaille.DecouperTexte` (texte → chaînes), 9 tests restés verts sans modification
