@@ -62,5 +62,18 @@
         public void Attribut_contenant_text_dans_son_nom_n_est_pas_confondu()
             => Assert.Equal("pod",
                 NettoyageHugo.Nettoyer("{{< glossary_tooltip context=\"x\" term_id=\"pod\" >}}"));
+
+        [Theory]
+        [InlineData("install a [container runtime](/docs/setup/) first", "install a container runtime first")]
+        [InlineData("use [`kubectl apply`](/docs/x#apply)", "use `kubectl apply`")]
+        [InlineData("the [output](https://x.org/S#Standard_output_(stdout)) stream", "the output stream")]
+        [InlineData("![Node level logging](/images/a.png)", "Node level logging")]
+        [InlineData("tab[0] et f(x)", "tab[0] et f(x)")]
+        public void Un_lien_ou_une_image_garde_seulement_son_texte(string markdown, string attendu)
+            => Assert.Equal(attendu, NettoyageHugo.Nettoyer(markdown));
+
+        [Fact]
+        public void Les_fins_de_ligne_windows_sont_converties()
+            => Assert.Equal("A\nB", NettoyageHugo.Nettoyer("A\r\nB"));
     }
 }

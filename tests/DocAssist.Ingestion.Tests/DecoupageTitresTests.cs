@@ -62,5 +62,23 @@ namespace DocAssist.Ingestion.Tests
                 Assert.Equal("https://kubernetes.io/docs/concepts/workloads/pods/", m.Url);
             });
         }
+
+        [Fact]
+        public void L_ancre_quitte_le_titre_et_passe_dans_l_url()
+        {
+            Morceau morceau = DecoupageTitres.Decouper(Page("## Using Pods {#using-pods}\nTexte."))[0];
+
+            Assert.Equal("Pods › Using Pods", morceau.Titre);
+            Assert.Equal("Pods › Using Pods\n\nTexte.", morceau.Texte);
+            Assert.Equal("https://kubernetes.io/docs/concepts/workloads/pods/#using-pods", morceau.Url);
+        }
+
+        [Fact]
+        public void Sans_ancre_l_url_reste_celle_de_la_page()
+        {
+            List<Morceau> morceaux = DecoupageTitres.Decouper(Page("## A {#a}\nTexte A.\n## B\nTexte B."));
+
+            Assert.Equal("https://kubernetes.io/docs/concepts/workloads/pods/", morceaux[1].Url);
+        }
     }
 }

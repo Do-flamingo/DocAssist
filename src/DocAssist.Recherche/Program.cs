@@ -8,30 +8,6 @@ using Microsoft.Extensions.VectorData;
 
 const string dossierCorpus = "data/website/content/en/docs/concepts";
 
-string[] pages =
-[
-    "overview/components.md",
-    "overview/working-with-objects/labels.md",
-    "overview/working-with-objects/namespaces.md",
-    "workloads/pods/_index.md",
-    "workloads/pods/pod-lifecycle.md",
-    "workloads/pods/init-containers.md",
-    "workloads/controllers/deployment.md",
-    "workloads/controllers/replicaset.md",
-    "workloads/controllers/statefulset.md",
-    "workloads/controllers/daemonset.md",
-    "workloads/controllers/job.md",
-    "workloads/autoscaling/horizontal-pod-autoscale.md",
-    "services-networking/service.md",
-    "services-networking/ingress.md",
-    "services-networking/network-policies.md",
-    "storage/volumes.md",
-    "storage/persistent-volumes.md",
-    "configuration/configmap.md",
-    "configuration/secret.md",
-    "containers/images.md"
-];
-
 if (!Directory.Exists(dossierCorpus))
 {
     Console.Error.WriteLine($"Corpus introuvable : {dossierCorpus}. Lance la console depuis la racine du dépôt.");
