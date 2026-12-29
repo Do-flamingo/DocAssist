@@ -70,6 +70,8 @@ if (args is ["titres", var tt, var cc])
 
     Morceau exemple = morceaux.First(m => m.Source == "workloads/pods/_index.md" && m.Index == 1);
     Console.WriteLine($"\nDébut du morceau 1 de la page Pods :\n{exemple.Texte[..300]}");
+    Console.WriteLine($"Liens restants    : {morceaux.Count(m => m.Texte.Contains("]("))}");
+    Console.WriteLine($"Titres avec ancre : {morceaux.Count(m => m.Titre.Contains("{#"))}");
     return;
 }
 

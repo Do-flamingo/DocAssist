@@ -22,6 +22,8 @@ J'ai créé ce projet pour ma formation personnel sur le developpement .NET IA
 - `eval/` : scripts Python (évaluation en phase 3) ; environnement virtuel `eval/.venv` (non commité)
 - data/website/ : corpus Kubernetes cloné, ignoré par Git, ne jamais le commiter
 - `tests/DocAssist.Ingestion.Tests/` : tests du projet Ingestion
+- `stats`, `decoupage <taille> <chevauchement>` et `titres <taille> <chevauchement>` n'appellent pas Azure : l'agent peut les lancer.
+- `indexer` et la recherche appellent Azure (payant) : lancés par l'auteur seulement.
 
 ## Commandes
 - Vérification obligatoire avant de dire " terminé " : `dotnet build` puis `dotnet test`, depuis la racine 

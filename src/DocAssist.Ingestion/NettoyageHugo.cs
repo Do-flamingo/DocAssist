@@ -6,6 +6,8 @@ namespace DocAssist.Ingestion
     {
         public static string Nettoyer(string texte)
         {
+            texte = texte.Replace("\r\n", "\n");
+
             // ① Infobulle avec texte : on garde le texte
             texte = Regex.Replace(texte,
                 @"\{\{<\s*glossary_tooltip[^>]*?\stext=""([^""]*)""[^>]*>\}\}", "$1");
@@ -20,6 +22,8 @@ namespace DocAssist.Ingestion
 
             // ④ Commentaires HTML : retirés
             texte = Regex.Replace(texte, @"<!--.*?-->", "", RegexOptions.Singleline);
+            texte = Regex.Replace(texte, @"!?\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)", "$1");
+            texte = Regex.Replace(texte, @"\n{3,}", "\n\n");
 
             // ⑤ Trois sauts de ligne ou plus → un seul saut de ligne vide
             texte = Regex.Replace(texte, @"(\r?\n){3,}", "\n\n");

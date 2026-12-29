@@ -7,17 +7,18 @@ namespace DocAssist.Ingestion
 {
     public static partial class DecoupageTitres
     {
-        [GeneratedRegex(@"^#{2,3} (.+)$")]
+        [GeneratedRegex(@"^#{2,3} (?<titre>.+?)(?:\s*\{#(?<ancre>[^}\s]+)\})?\s*$")]
         private static partial Regex Titre();
 
         public static List<Morceau> Decouper(PageDoc page, int taille = 2000, int chevauchement = 500)
         {
-            List<(string Titre, string Contenu)> sections = [];
+            List<(string Titre, string Url, string Contenu)> sections = [];
             string titreCourant = "Introduction";
+            string urlCourante = page.Url;
             List<string> lignes = [];
             bool dansCode = false;
 
-            foreach (string ligne in page.Texte.Replace("\r\n", "\n").Split('\n'))
+            foreach (string ligne in page.Texte.Split('\n'))
             {
                 if (ligne.TrimStart().StartsWith("```"))
                     dansCode = !dansCode;
@@ -25,8 +26,10 @@ namespace DocAssist.Ingestion
                 Match titre = dansCode ? Match.Empty : Titre().Match(ligne);
                 if (titre.Success)
                 {
-                    sections.Add((titreCourant, string.Join('\n', lignes).Trim()));
-                    titreCourant = titre.Groups[1].Value.Trim();
+                    sections.Add((titreCourant, urlCourante, string.Join('\n', lignes).Trim()));
+                    titreCourant = titre.Groups["titre"].Value;
+                    Group ancre = titre.Groups["ancre"];
+                    urlCourante = ancre.Success ? $"{page.Url}#{ancre.Value}" : page.Url;
                     lignes = [];
                 }
                 else
@@ -34,14 +37,14 @@ namespace DocAssist.Ingestion
                     lignes.Add(ligne);
                 }
             }
-            sections.Add((titreCourant, string.Join('\n', lignes).Trim()));
+            sections.Add((titreCourant, urlCourante, string.Join('\n', lignes).Trim()));
 
             List<Morceau> morceaux = [];
-            foreach (var (titreSection, contenu) in sections.Where(s => s.Contenu.Length > 0))
+            foreach (var (titreSection, url, contenu) in sections.Where(s => s.Contenu.Length > 0))
             {
                 string titreComplet = $"{page.Titre} › {titreSection}";
                 foreach (string texte in DecoupageTaille.DecouperTexte(contenu, taille, chevauchement))
-                    morceaux.Add(new Morceau(page.Chemin, titreComplet, page.Url, morceaux.Count,
+                    morceaux.Add(new Morceau(page.Chemin, titreComplet, url, morceaux.Count,
                         $"{titreComplet}\n\n{texte}"));
             }
             return morceaux;
