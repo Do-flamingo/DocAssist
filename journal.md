@@ -1,5 +1,56 @@
 # Journal DocAssist
 
+## S4 · Séance 5 (bonus) — mar. 29 déc. 2026
+**Fait**
+- `NettoyageHugo` : CRLF → \n, liens et images réduits à leur texte
+- `DecoupageTitres` : l'ancre {#…} quitte le titre et passe dans l'URL de la section
+- Nouveaux tests commités rouges (28 déc.), puis implémentation (29 déc.)
+- `titres` affiche aussi les liens restants et les titres avec ancre
+- `AGENTS.md` : commandes gratuites et commandes payantes séparées
+- Corpus réindexé en entier (30 déc.)
+- Elasticsearch installé en local (préparation de S5)
+**Mesures** (titres 2000 500)
+| | Avant (séance 3) | Après | Écart |
+| Morceaux | 2 328 | 2 262 | − 66 |
+| Taille moyenne | 1 056 | 983 | − 7 % |
+| Taille max | 2 147 | 2 150 | ≈ stable |
+| Tokens estimés | ≈ 615 000 | 556 355 | − 9,5 % |
+| Morceaux < 150 car. | 60 | 73 | + 13 |
+| Liens restants | non mesuré | 0 | |
+| Titres avec ancre | non mesuré | 0 | |
+- Index : 2 262 morceaux, 490 174 tokens réels, 46 Mo, ≈ 1 centime
+- Mon estimation (caractères / 4) est trop haute : en réalité ≈ 4,5 caractères par token
+
+| Question | Avant (séance 4) | Après |
+| pods c'est quoi | 0,580 · Resource sharing | … |
+| c'est quoi un pods | 0,628 · Introduction | … |
+| le couscous c'est quoi | 0,187 · Sidecar container helper | … |
+**Lu**
+- AI Engineering : ch. 3 (embeddings, p. 134-136), ch. 6 (RAG, p. 253-273)
+- Contextual Retrieval (Anthropic) → dans DocAssist, le titre « Page › Section »
+  joue déjà ce rôle de contexte, en plus simple
+**Appris**
+- La qualité de la recherche dépend d'abord de l'index, donc du nettoyage
+- Le texte d'un lien porte le sens ; son URL est du bruit pour le vecteur
+- L'ancre est inutile dans le titre, mais précieuse dans l'URL (citation précise)
+- Nettoyage modifié = index à refaire
+- Nettoyer raccourcit les morceaux : il y a donc un peu plus de sections minuscules
+- Regex : (?<nom>…) groupe nommé, (?:…) groupe non capturant
+**Bloqué / résolu**
+- Mesures perdues au redémarrage du PC → les noter tout de suite dans le journal
+**À finir**
+- `Program.cs` : afficher `Url` au lieu de `Source` dans les résultats
+- `NettoyageHugo` : supprimer la dernière regex, en double
+- `AGENTS.md` : supprimer l'ancienne ligne `stats`
+**À faire plus tard**
+- Sections minuscules (73) : les fusionner ? À juger en phase 3, avec des mesures
+**Questions de contrôle** (de tête)
+1. Pourquoi garder le texte d'un lien et jeter son URL : …
+2. Pourquoi déplacer l'ancre dans l'URL : …
+3. Pourquoi réindexer après un changement de nettoyage : …
+**Prochaine séance**
+- S5 · Séance 1 : Elasticsearch, mapping dense_vector et recherche kNN
+
 ## S4 · Séance 4 — ven. 25 déc. 2026
 **Fait**
 - `Vectoriseur` : embeddings par lots de 100, avec total des tokens

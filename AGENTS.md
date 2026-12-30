@@ -31,7 +31,6 @@ J'ai créé ce projet pour ma formation personnel sur le developpement .NET IA
   `AZURE_OPENAI_GPT_NAME` (Cli) ou `AZURE_OPENAI_EMBEDDING_NAME` (Recherche).
 - Si un secret manque : s'arrêter et le signaler, ne jamais l'écrire dans un fichier.
 - la console Recherche se lance depuis la racine et lit le corpus dans data/website/
-- `stats` et `decoupage <taille> <chevauchement>` n'appellent pas Azure : l'agent peut les lancer.
 
 ## Tests
 - Projet : `tests/DocAssist.Cli.Tests` (xUnit).

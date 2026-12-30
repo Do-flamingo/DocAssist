@@ -23,10 +23,9 @@ namespace DocAssist.Ingestion
             // ④ Commentaires HTML : retirés
             texte = Regex.Replace(texte, @"<!--.*?-->", "", RegexOptions.Singleline);
             texte = Regex.Replace(texte, @"!?\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)", "$1");
-            texte = Regex.Replace(texte, @"\n{3,}", "\n\n");
 
             // ⑤ Trois sauts de ligne ou plus → un seul saut de ligne vide
-            texte = Regex.Replace(texte, @"(\r?\n){3,}", "\n\n");
+            texte = Regex.Replace(texte, @"\n{3,}", "\n\n");
 
             return texte.Trim();
         }
